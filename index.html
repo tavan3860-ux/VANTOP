@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
+<title>VANTOP — Top Up Game</title>
+  <meta name="description" content="Top up diamond Free Fire dan Mobile Legends dengan daftar harga jelas. Pesan lewat WhatsApp atau Telegram.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VAN TOP">
+<meta property="og:title" content="VAN TOP — Top Up Game Free Fire & Mobile Legends">
+<meta property="og:description" content="Pilih paket diamond, masukkan ID game, lalu pesan lewat admin. Harga jelas dan praktis.">
+<meta property="og:url" content="https://vantopupstore.netlify.app/">
+<meta property="og:image" content="https://vantopupstore.netlify.app/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#080b18;--blue:#42a5ff;--cyan:#54e5ff;--text:#f5f8ff;--muted:#aab6d0;--line:#ffffff16}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 15% 0%,#142b55 0,transparent 34%),radial-gradient(ellipse at 90% 35%,#24134b 0,transparent 30%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}
+
+.loader{position:fixed;inset:0;z-index:99;background:#070a15;display:grid;place-items:center;transition:opacity .5s,visibility .5s}
+.loader.hide{opacity:0;visibility:hidden}
+.loadbox{text-align:center}
+.loadlogo{font-size:42px;font-weight:1000;letter-spacing:5px;text-shadow:0 0 25px #39aaff}
+.loadlogo span{color:var(--cyan)}
+.spinner{width:46px;height:46px;border:4px solid #ffffff20;border-top-color:var(--cyan);border-radius:50%;margin:22px auto;animation:spin .8s linear infinite}
+.loadbar{height:4px;width:190px;background:#ffffff18;border-radius:10px;overflow:hidden;margin:auto}
+.loadbar:after{content:"";display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));animation:load 3s linear forwards}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes load{from{width:0}to{width:100%}}
+
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+.nav{position:sticky;top:0;z-index:20;background:#080b18d9;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.navin{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:24px;font-weight:1000;letter-spacing:2px}
+.brand b{color:var(--cyan);text-shadow:0 0 18px #36caff}
+.navlinks{display:flex;gap:22px;color:var(--muted);font-size:14px}
+.navlinks a{color:inherit;text-decoration:none}
+.navlinks a:hover{color:white}
+.pill{border:1px solid #48baff66;color:#c9f3ff;background:#1b9cff18;padding:10px 16px;border-radius:30px;font-weight:800;font-size:13px;text-decoration:none}
+
+.hero{padding:64px 0 35px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:900;letter-spacing:3px}
+.hero h1{font-size:clamp(38px,6vw,66px);line-height:1.02;margin:14px 0}
+.hero h1 em{font-style:normal;color:var(--cyan);text-shadow:0 0 30px #25bfff66}
+.hero p{color:var(--muted);line-height:1.8;max-width:540px}
+.cta{display:inline-flex;align-items:center;gap:9px;margin-top:18px;padding:14px 22px;border-radius:14px;background:linear-gradient(110deg,#1879ed,#35d6ee);color:#04101d;text-decoration:none;font-weight:950;box-shadow:0 12px 35px #1389ff44}
+
+.hero-art{height:310px;position:relative;perspective:900px}
+.orb{position:absolute;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a9f5ff,#268fff 35%,#3723a8 68%,#10152c 72%);filter:drop-shadow(0 0 45px #318dff88);top:35px;left:50%;transform:translateX(-50%);animation:float 4s ease-in-out infinite}
+.gem{position:absolute;left:50%;top:85px;transform:translateX(-50%) rotate(45deg);width:115px;height:115px;background:linear-gradient(135deg,#d9ffff,#35caff 38%,#3659e8 70%,#20135d);clip-path:polygon(50% 0,100% 35%,78% 100%,22% 100%,0 35%);filter:drop-shadow(0 0 25px #6aeaff);animation:float 4s ease-in-out infinite reverse}
+.floatcard{position:absolute;padding:13px 17px;border:1px solid #ffffff35;background:#111a30d9;backdrop-filter:blur(12px);border-radius:16px;box-shadow:0 15px 40px #0008;font-weight:900;display:flex;align-items:center;gap:8px}
+.fc1{top:30px;left:0;transform:rotate(-8deg)}
+.fc2{bottom:25px;right:0;transform:rotate(7deg)}
+@keyframes float{50%{transform:translate(-50%,-12px) rotate(5deg)}}
+
+.section{padding:36px 0}
+.section h2 span{color:#35d6ee}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:20px}
+.section h2{font-size:28px;margin:0 0 7px}
+.sub{color:var(--muted);font-size:14px}
+
+.showcase{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.gamecard{position:relative;overflow:hidden;min-height:210px;border:1px solid var(--line);border-radius:24px;padding:22px;background:linear-gradient(130deg,#152d58,#101629 60%,#25164b);box-shadow:0 18px 50px #0005;transition:.25s;cursor:pointer}
+.gamecard:hover{transform:translateY(-6px);border-color:#55dfff88;box-shadow:0 20px 45px #137bff25}
+.gamecard.ml{background:linear-gradient(130deg,#163f55,#101629 60%,#29205d)}
+.gamecard:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-45px;top:-35px;background:radial-gradient(circle,#59dfff66,transparent 70%)}
+.gamecard.ml:after{background:radial-gradient(circle,#b08aff66,transparent 70%)}
+.gameicon{font-size:48px;filter:drop-shadow(0 8px 15px #0008)}
+.gamecard h3{font-size:25px;margin:12px 0 6px}
+.gamecard p{color:#c2cce0;max-width:350px;line-height:1.6;font-size:14px;margin:0}
+.cardfoot{margin-top:17px;color:var(--cyan);font-weight:900;font-size:13px}
+
+.pricearea{display:none}
+.pricearea.active{display:block;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pricehead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.back{background:#ffffff10;border:1px solid var(--line);color:white;border-radius:11px;padding:10px 14px;cursor:pointer}
+.pricegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 12px;padding-top:8px}
+.priceitem{position:relative;border:1px solid var(--line);background:linear-gradient(145deg,#151f38,#0f1425);padding:15px;border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;transition:.2s;color:white;text-align:left}
+.priceitem:hover{border-color:var(--cyan);transform:translateY(-3px);background:#172847}
+.priceitem strong{display:block;font-size:15px}
+.priceitem small{display:block;color:var(--muted);margin-top:5px}
+.priceitem b{color:#69e7ff;white-space:nowrap;font-size:14px}
+
+.badge{position:absolute;top:-9px;right:12px;font-style:normal;font-size:10px;font-weight:900;letter-spacing:1px;padding:4px 9px;border-radius:20px;color:#04101d}
+.badge.best{background:linear-gradient(110deg,#5fff386e,#ff7a3d)}
+.badge.hemat{background:linear-gradient(110deg,#dbe1e3,#4a9dff)}
+.badge.promo{background:linear-gradient(110deg,#ff5f8d,#ff3d5a);color:white}
+
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.infobox{padding:19px;border-radius:18px;background:#ffffff08;border:1px solid var(--line)}
+.infobox b{display:block;margin:9px 0}
+.infobox p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+
+footer{border-top:1px solid var(--line);padding:28px 0 38px;color:var(--muted);font-size:13px;margin-top:30px}
+.footin{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.contact b{display:block;color:white;margin-bottom:8px}
+.contact>a{display:block;color:var(--muted);text-decoration:none;margin-bottom:5px}
+.contact>a:hover{color:white}
+.social{display:flex;gap:10px;margin-top:14px}
+.social a{width:42px;height:42px;display:grid;place-items:center;border:1px solid #48baff66;background:#1b9cff18;border-radius:12px;color:var(--cyan);transition:.2s}
+.social a:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.social svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.ic{width:1em;height:1em;stroke:var(--cyan);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.125em}
+
+.modal{position:fixed;inset:0;z-index:50;background:#02040bdc;display:none;place-items:center;padding:18px;backdrop-filter:blur(10px)}
+.modal.open{display:grid}
+.dialog{width:min(100%,470px);background:linear-gradient(145deg,#192544,#0d1222);border:1px solid #ffffff2b;border-radius:24px;padding:23px;box-shadow:0 25px 90px #000b;animation:fade .25s}
+.dialog h3{font-size:23px;margin:0 0 5px}
+.dialog .muted{color:var(--muted);font-size:13px}
+.summary{margin:18px 0;padding:14px;border-radius:14px;background:#ffffff0a;border:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.summary b{color:var(--cyan)}
+label{display:block;font-size:13px;color:#d9e5fa;margin:13px 0 7px}
+input{width:100%;padding:13px 14px;border-radius:12px;background:#080e1c;border:1px solid #ffffff25;color:white;outline:none}
+input:focus{border-color:var(--cyan)}
+.paytitle{margin:18px 0 10px;font-size:13px;color:var(--muted)}
+.paybuttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay{border:0;border-radius:13px;padding:14px 10px;font-weight:900;cursor:pointer;color:#06101d;background:linear-gradient(110deg,#48d8ff,#4a9dff)}
+.pay.telegram{background:linear-gradient(110deg,#67e0ef,#65aaff)}
+.close{float:right;background:#ffffff12;border:0;color:white;border-radius:10px;width:34px;height:34px;font-size:20px;cursor:pointer}
+.note{font-size:11px;color:#8998b6;line-height:1.5;margin-top:13px}
+
+@media(max-width:720px){
+.navlinks{display:none}
+.hero{grid-template-columns:1fr;padding-top:42px}
+.hero-art{height:240px;grid-row:1}
+.hero-copy{grid-row:2}
+.orb{width:185px;height:185px}
+.gem{top:60px}
+.pricegrid{grid-template-columns:repeat(2,1fr)}
+.info{grid-template-columns:1fr}
+.showcase{grid-template-columns:1fr}
+.sectionhead{align-items:start;flex-direction:column}
+.hero h1{font-size:45px}
+}
+@media(max-width:390px){
+.pricegrid{grid-template-columns:1fr}
+.priceitem{padding:14px 16px}
+}
+</style>
+</head>
+<body>
+
+<div class="loader" id="loader">
+  <div class="loadbox">
+    <div class="loadlogo">VAN<span>TOP</span></div>
+    <div class="spinner"></div>
+    <div class="loadbar"></div>
+    <div style="color:#91a5c9;font-size:12px;margin-top:14px;letter-spacing:2px">MOHON TUNGGU SEBENTAR...</div>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap navin">
+    <div class="brand">VAN<b>TOP</b></div>
+    <nav class="navlinks">
+      <a href="#home">Beranda</a>
+      <a href="#produk">Produk</a>
+      <a href="#layanan">Layanan</a>
+    </nav>
+    <a class="pill" href="#produk">TOP UP SEKARANG ↗</a>
+  </div>
+</header>
+
+<main class="wrap" id="home">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">TOP UP GAME • CEPAT • PRAKTIS</div>
+      <h1>LEVEL UP<br>YOUR <em>GAME.</em></h1>
+      <p>Selamat datang di VAN TOP! Temukan pilihan diamond Free Fire dan Mobile Legends dengan daftar harga yang jelas. Pilih paket, masukkan ID game, lalu lanjutkan pemesanan melalui kontak admin.</p>
+      <a class="cta" href="#produk">JELAJAHI PRODUK <span>↓</span></a>
+    </div>
+    <div class="hero-art">
+      <div class="orb"></div>
+      <div class="gem"></div>
+      <div class="floatcard fc1">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M10 3 8 9l4 12 4-12-2-6"/></svg> DIAMOND
+      </div>
+      <div class="floatcard fc2">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg> TOP UP GAME
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="produk">
+    <div class="sectionhead">
+      <div>
+        <div class="eyebrow">PILIH GAME FAVORITMU</div>
+        <h2>Produk VAN<span>TOP</span></h2>
+        <div class="sub">Tekan salah satu game untuk melihat paket dan harga.</div>
+      </div>
+      <span class="pill">2 GAME TERSEDIA</span>
+    </div>
+
+    <div class="showcase" id="gameCards">
+      <div class="gamecard" onclick="showPrices('ff')">
+        <div class="gameicon">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M10 3 8 9l4 12 4-12-2-6"/></svg>
+        </div>
+        <h3>FREE FIRE</h3>
+        <p>Top up diamond Free Fire. Pilih jumlah diamond sesuai kebutuhanmu.</p>
+        <div class="cardfoot">LIHAT DAFTAR HARGA ➜</div>
+      </div>
+
+      <div class="gamecard ml" onclick="showPrices('ml')">
+        <div class="gameicon">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M14.5 6.5 18 3h3v3l-3.5 3.5M5 14l4 4M7 17l-3 3M3 19l2 2"/></svg>
+        </div>
+        <h3>MOBILE LEGENDS</h3>
+        <p>Top up diamond Mobile Legends dengan pilihan paket yang tersedia.</p>
+        <div class="cardfoot">LIHAT DAFTAR HARGA ➜</div>
+      </div>
+    </div>
+
+    <div class="pricearea" id="priceArea">
+      <div class="pricehead">
+        <div>
+          <div class="eyebrow" id="priceEyebrow">PRICE LIST</div>
+          <h2 id="priceTitle">FREE FIRE</h2>
+          <div class="sub">Pilih paket untuk membuat pesanan.</div>
+        </div>
+        <button class="back" onclick="backGames()">× Tutup</button>
+      </div>
+      <div class="pricegrid" id="priceGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="layanan">
+    <div class="eyebrow">KENAPA VANTOP?</div>
+    <h2>Top up lebih praktis</h2>
+    <div class="info">
+      <div class="infobox">
+        <div style="font-size:25px"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M10 3 8 9l4 12 4-12-2-6"/></svg></div>
+        <b>Pilihan paket jelas</b>
+        <p>Lihat jumlah diamond dan harga sebelum menghubungi admin.</p>
+      </div>
+      <div class="infobox">
+        <div style="font-size:25px"><svg class="ic" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+        <b>Pesan langsung</b>
+        <p>Pesanan diteruskan ke WhatsApp atau Telegram dengan detail paket.</p>
+      </div>
+      <div class="infobox">
+        <div style="font-size:25px"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <b>Konfirmasi admin</b>
+        <p>Admin akan membantu konfirmasi pesanan dan proses pembayaran.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footin">
+    <div>
+      <b style="color:white;letter-spacing:2px">VAN TOP</b>
+      <div style="margin-top:7px">Top Up Game • Free Fire &amp; Mobile Legends</div>
+    </div>
+
+    <div class="contact">
+      <b>Hubungi Admin</b>
+      <a href="https://t.me/Digital_produk_09" target="_blank" rel="noopener">Telegram: @Digital_produk_09</a>
+      <a href="https://wa.me/6283187785716" target="_blank" rel="noopener">WhatsApp: 0831-8778-5716</a>
+      <div class="social">
+        <a href="https://www.tiktok.com/@USERNAME_TIKTOK" target="_blank" rel="noopener" aria-label="TikTok">
+          <svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V3c.5 3 2.5 5 6 5"/></svg>
+        </a>
+        <a href="https://t.me/Digital_produk_09" target="_blank" rel="noopener" aria-label="Telegram">
+          <svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+        </a>
+        <a href="https://wa.me/6283187785716" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div>© 2026 VAN TOP. Hak cipta dilindungi.</div>
+  </div>
+</footer>
+
+<div class="modal" id="orderModal" onclick="if(event.target===this)closeModal()">
+  <div class="dialog">
+    <button class="close" onclick="closeModal()">×</button>
+    <div class="eyebrow">DETAIL PEMESANAN</div>
+    <h3 id="modalGame">FREE FIRE</h3>
+    <div class="muted">Pastikan data game yang kamu masukkan sudah benar.</div>
+
+    <div class="summary">
+      <div>
+        <small id="modalPackage">160 DM</small>
+        <div style="font-size:12px;color:#9baac4;margin-top:5px">Total harga</div>
+      </div>
+      <b id="modalPrice">Rp22.000</b>
+    </div>
+
+    <label id="idLabel" for="playerId">Player ID / UID</label>
+    <input id="playerId" placeholder="Masukkan ID game">
+
+    <div id="zoneWrap" style="display:none">
+      <label for="zoneId">Zone ID</label>
+      <input id="zoneId" placeholder="Masukkan Zone ID">
+    </div>
+
+    <div class="paytitle">PILIH METODE PEMESANAN</div>
+    <div class="paybuttons">
+      <button class="pay" onclick="sendOrder('wa')">WhatsApp ↗</button>
+      <button class="pay telegram" onclick="sendOrder('tg')">Telegram ↗</button>
+    </div>
+
+    <div class="note">Dengan melanjutkan, aplikasi pesan akan terbuka. Periksa kembali detail pesanan dan konfirmasi harga serta metode pembayaran kepada admin. Jangan pernah berikan password akun game.</div>
+  </div>
+</div>
+
+<script>
+var ff = [
+  ['160 DM','22.000'],
+  ['190 DM','25.000'],
+  ['200 DM','27.000'],
+  ['210 DM','27.500'],
+  ['250 DM','34.000'],
+  ['260 DM','34.500'],
+  ['280 DM','36.500'],
+  ['300 DM','39.500'],
+  ['355 DM','45.000'],
+  ['375 DM','48.000'],
+  ['405 DM','51.000'],
+  ['425 DM','53.500'],
+  ['475 DM','59.500'],
+  ['500 DM','61.000','best'],
+  ['510 DM','62.500'],
+  ['545 DM','66.500'],
+  ['565 DM','67.500'],
+  ['635 DM','77.500'],
+  ['720 DM','85.500','hemat'],
+  ['770 DM','92.000'],
+  ['790 DM','94.500'],
+  ['800 DM','96.500'],
+  ['860 DM','103.500'],
+  ['930 DM','111.500'],
+  ['1.000 DM','120.000'],
+  ['1.050 DM','127.000'],
+  ['1.075 DM','128.500'],
+  ['1.450 DM','171.500'],
+  ['2.000 DM','241.000'],
+  ['2.350 DM','279.000'],
+  ['2.720 DM','323.000'],
+  ['3.640 DM','427.000'],
+  ['4.000 DM','478.000'],
+  ['7.290 DM','855.000']
+];
+
+var ml = [
+  ['12 (11+1) DM','5.500'],
+  ['19 (17+2) DM','8.000'],
+  ['28 (25+3) DM','11.000'],
+  ['36 (33+3) DM','13.500'],
+  ['38 (34+4) DM','14.000'],
+  ['44 (40+4) DM','15.000'],
+  ['50 (50+0) DM','18.000'],
+  ['56 (51+5) DM','19.000'],
+  ['59 (53+6) DM','19.500'],
+  ['70 (63+7) DM','23.500'],
+  ['78 (70+8) DM','26.000'],
+  ['80 (74+6) DM','26.500'],
+  ['172 (156+16) DM','54.000','best'],
+  ['185 (167+18) DM','70.000'],
+  ['222 (200+22) DM','68.500'],
+  ['240 (217+23) DM','73.500'],
+  ['257 (234+23) DM','78.000'],
+  ['277 (250+27) DM','84.000'],
+  ['284 (254+30) DM','86.000'],
+  ['296 (256+40) DM','90.000'],
+  ['324 (281+43) DM','99.500'],
+  ['344 (312+32) DM','103.000','hemat'],
+  ['355 (309+46) DM','115.000'],
+  ['370 (333+37) DM','119.000'],
+  ['384 (346+38) DM','124.000'],
+  ['408 (367+41) DM','130.000']
+];
+
+var tag = {best:'BEST SELLER', hemat:'PALING HEMAT', promo:'PROMO'};
+var currentGame = '';
+var currentPackage = '';
+var currentPrice = '';
+
+function rupiah(v){ return 'Rp' + v; }
+
+function showPrices(game){
+  currentGame = game;
+  document.getElementById('gameCards').style.display = 'none';
+  document.getElementById('priceArea').classList.add('active');
+  document.getElementById('priceTitle').textContent = game === 'ff' ? 'FREE FIRE' : 'MOBILE LEGENDS';
+  document.getElementById('priceEyebrow').textContent = game === 'ff' ? 'FREE FIRE DIAMOND' : 'MOBILE LEGENDS DIAMOND';
+  var list = game === 'ff' ? ff : ml;
+  var html = '';
+  for(var i = 0; i < list.length; i++){
+    var p = list[i];
+    var badge = p[2] ? '<em class="badge ' + p[2] + '">' + tag[p[2]] + '</em>' : '';
+    html += '<button class="priceitem" onclick="openOrder(' + i + ')"><span><strong>' + p[0] + '</strong><small>Paket diamond</small></span><b>' + rupiah(p[1]) + '</b>' + badge + '</button>';
+  }
+  document.getElementById('priceGrid').innerHTML = html;
+  document.getElementById('priceArea').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function backGames(){
+  document.getElementById('priceArea').classList.remove('active');
+  document.getElementById('gameCards').style.display = 'grid';
+  document.getElementById('gameCards').scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function openOrder(i){
+  var p = (currentGame === 'ff' ? ff : ml)[i];
+  currentPackage = p[0];
+  currentPrice = p[1];
+  document.getElementById('modalGame').textContent = currentGame === 'ff' ? 'FREE FIRE' : 'MOBILE LEGENDS';
+  document.getElementById('modalPackage').textContent = p[0];
+  document.getElementById('modalPrice').textContent = rupiah(p[1]);
+  document.getElementById('idLabel').textContent = currentGame === 'ff' ? 'Player ID / UID' : 'User ID';
+  document.getElementById('playerId').placeholder = currentGame === 'ff' ? 'Masukkan UID Free Fire' : 'Masukkan User ID Mobile Legends';
+  document.getElementById('zoneWrap').style.display = currentGame === 'ml' ? 'block' : 'none';
+  document.getElementById('playerId').value = '';
+  document.getElementById('zoneId').value = '';
+  document.getElementById('orderModal').classList.add('open');
+}
+
+function closeModal(){
+  document.getElementById('orderModal').classList.remove('open');
+}
+
+function sendOrder(method){
+  var id = document.getElementById('playerId').value.trim();
+  var zone = document.getElementById('zoneId').value.trim();
+  if(!id){ alert('Masukkan ID game terlebih dahulu.'); return; }
+  if(currentGame === 'ml' && !zone){ alert('Masukkan Zone ID Mobile Legends.'); return; }
+
+  var game = currentGame === 'ff' ? 'Free Fire' : 'Mobile Legends';
+  var label = currentGame === 'ff' ? 'UID' : 'User ID';
+  var zoneText = currentGame === 'ml' ? '%0AZone ID: ' + encodeURIComponent(zone) : '';
+
+  var msg = 'Halo admin VAN TOP, saya ingin memesan:%0A%0AGame: ' + game
+    + '%0APaket: ' + encodeURIComponent(currentPackage)
+    + '%0AHarga: ' + encodeURIComponent(rupiah(currentPrice))
+    + '%0A' + label + ': ' + encodeURIComponent(id) + zoneText
+    + '%0A%0AMohon konfirmasi pesanan dan metode pembayarannya. Terima kasih.';
+
+  var url = method === 'wa'
+    ? 'https://wa.me/6283187785716?text=' + msg
+    : 'https://t.me/Digital_produk_09?text=' + msg;
+
+  window.open(url, '_blank');
+}
+
+window.addEventListener('load', function(){
+  setTimeout(function(){
+    document.getElementById('loader').classList.add('hide');
+  }, 3000);
+});
+</script>
+<script>
+/* Suara klik: aktif setelah pengunjung menyentuh halaman. */
+(function(){
+  var audioCtx;
+  function clickTone(){
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if(audioCtx.state === 'suspended') audioCtx.resume();
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(720, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(430, audioCtx.currentTime + 0.055);
+      gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.10, audioCtx.currentTime + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.085);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.09);
+    } catch(e){}
+  }
+  document.addEventListener('click', function(e){
+    if(e.target.closest('button, a, .gamecard, .priceitem')) clickTone();
+  }, true);
+})();
+</script>
+
+</body>
+</html>
