@@ -11,7 +11,7 @@
 <meta property="og:title" content="VAN TOP — Top Up Game Free Fire & Mobile Legends">
 <meta property="og:description" content="Pilih paket diamond, masukkan ID game, lalu pesan lewat admin. Harga jelas dan praktis.">
 <meta property="og:url" content="https://vantopstore.netlify.app/">
-<meta property="og:image" content="https://vantostore.netlify.app/preview.jpg">
+<meta property="og:image" content="https://vantopstore.netlify.app/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -143,6 +143,9 @@ input:focus{border-color:var(--cyan)}
 .pricegrid{grid-template-columns:1fr}
 .priceitem{padding:14px 16px}
 }
+  .tabs{display:flex;gap:8px;margin:0 0 16px;overflow-x:auto}
+.tab{background:#ffffff10;border:1px solid var(--line);color:var(--muted);border-radius:30px;padding:9px 16px;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap}
+.tab.on{background:linear-gradient(110deg,#1879ed,#35d6ee);border-color:transparent;color:#04101d}
 </style>
 </head>
 <body>
@@ -195,7 +198,7 @@ input:focus{border-color:var(--cyan)}
         <h2>Produk VAN<span>TOP</span></h2>
         <div class="sub">Tekan salah satu game untuk melihat paket dan harga.</div>
       </div>
-      <span class="pill">2 GAME TERSEDIA</span>
+      <span class="pill">3 GAME TERSEDIA</span>
     </div>
 
     <div class="showcase" id="gameCards">
@@ -216,6 +219,8 @@ input:focus{border-color:var(--cyan)}
         <p>Top up diamond Mobile Legends dengan pilihan paket yang tersedia.</p>
         <div class="cardfoot">LIHAT DAFTAR HARGA ➜</div>
       </div>
+       <div class="gamecard" onclick="showPrices('pm')"><div class="gameicon"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div><h3>PUBG MOBILE</h3><p>Top up UC PUBG Mobile. Pilih versi Reguler atau Global di dalam.</p><div class="cardfoot">LIHAT DAFTAR HARGA ➜</div></div>
+      <div class="gamecard" onclick="showPrices('pt')"><div class="gameicon"><svg class="ic" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3>PULSA</h3><p>Isi pulsa Telkomsel, Indosat, dan XL dengan pilihan nominal lengkap.</p><div class="cardfoot">LIHAT DAFTAR HARGA ➜</div></div>
     </div>
 
     <div class="pricearea" id="priceArea">
@@ -227,6 +232,7 @@ input:focus{border-color:var(--cyan)}
         </div>
         <button class="back" onclick="backGames()">× Tutup</button>
       </div>
+      <div class="tabs" id="gameTabs"></div>
       <div class="pricegrid" id="priceGrid"></div>
     </div>
   </section>
@@ -381,7 +387,27 @@ var ml = [
   ['384 (346+38) DM','124.000'],
   ['408 (367+41) DM','130.000']
 ];
+var pm = [['25 UC','18.500'],['35 UC','19.000'],['50 UC','19.000'],['60 UC','19.500'],['100 UC','37.000'],['120 UC','38.500'],['150 UC','54.000'],['200 UC','83.500'],['210 UC','69.500'],['300 UC','86.500']];
+var pg = [['60 UC','19.000'],['180 UC','55.500'],['240 UC','72.000'],['325 UC','83.500']];
+var ns = [['300 NC','19.000']];
 
+  var pt = [['Pulsa 2.000','5.000'],['Pulsa 3.000','6.000'],['Pulsa 4.000','7.000'],['Pulsa 5.000','7.500'],['Pulsa 6.000','9.000'],['Pulsa 10.000','12.500'],['Pulsa 15.000','17.500'],['Pulsa 20.000','24.000'],['Pulsa 25.000','29.000'],['Pulsa 30.000','34.000'],['Pulsa 35.000','39.000'],['Pulsa 40.000','44.000'],['Pulsa 45.000','49.000'],['Pulsa 50.000','54.000'],['Pulsa 55.000','59.000'],['Pulsa 60.000','64.000'],['Pulsa 65.000','69.000'],['Pulsa 70.000','74.000'],['Pulsa 75.000','78.500'],['Pulsa 80.000','84.000'],['Pulsa 85.000','89.000'],['Pulsa 90.000','94.000'],['Pulsa 95.000','99.000'],['Pulsa 100.000','102.000']];
+var pi = [['Pulsa 5.000','9.000'],['Pulsa 10.000','14.000'],['Pulsa 12.000','15.500'],['Pulsa 15.000','18.500'],['Pulsa 20.000','24.500'],['Pulsa 25.000','29.500'],['Pulsa 30.000','34.500'],['Pulsa 35.000','40.000'],['Pulsa 40.000','44.500'],['Pulsa 45.000','49.500'],['Pulsa 50.000','53.500'],['Pulsa 55.000','59.500'],['Pulsa 60.000','63.500'],['Pulsa 65.000','68.500'],['Pulsa 70.000','73.500'],['Pulsa 80.000','83.500'],['Pulsa 85.000','88.500'],['Pulsa 90.000','94.500'],['Pulsa 100.000','99.500']];
+var px = [['Pulsa 5.000','8.000'],['Pulsa 10.000','13.500'],['Pulsa 15.000','18.000'],['Pulsa 25.000','29.500'],['Pulsa 30.000','34.500'],['Pulsa 40.000','45.000'],['Pulsa 50.000','55.000'],['Pulsa 60.000','65.000'],['Pulsa 70.000','75.000'],['Pulsa 80.000','85.000'],['Pulsa 90.000','95.000']];
+  
+  var games = {
+  ff: {n:'FREE FIRE', i:'DIAMOND', d:ff, u:'Player ID / UID', ph:'Masukkan UID Free Fire', z:false},
+  ml: {n:'MOBILE LEGENDS', i:'DIAMOND', d:ml, u:'User ID', ph:'Masukkan User ID Mobile Legends', z:true},
+  pm: {n:'PUBG MOBILE', i:'UC', d:pm, u:'Character ID', ph:'Masukkan Character ID PUBG Mobile', z:false},
+  pg: {n:'PUBG MOBILE GLOBAL', i:'UC', d:pg, u:'Character ID', ph:'Masukkan Character ID PUBG Mobile Global', z:false},
+  ns: {n:'PUBG NEW STATE', i:'NC', d:ns, u:'Character ID', ph:'Masukkan Character ID PUBG New State', z:false},
+
+  pt: {n:'TELKOMSEL', i:'PULSA', d:pt, u:'Nomor HP', ph:'Contoh: 081234567890', z:false},
+  pi: {n:'INDOSAT', i:'PULSA', d:pi, u:'Nomor HP', ph:'Contoh: 081234567890', z:false},
+  px: {n:'XL', i:'PULSA', d:px, u:'Nomor HP', ph:'Contoh: 081234567890', z:false},
+};
+  
+  
 var tag = {best:'BEST SELLER', hemat:'PALING HEMAT', promo:'PROMO'};
 var currentGame = '';
 var currentPackage = '';
@@ -442,7 +468,7 @@ function sendOrder(method){
   var zoneText = currentGame === 'ml' ? '%0AZone ID: ' + encodeURIComponent(zone) : '';
 
   var msg = 'Halo admin VAN TOP, saya ingin memesan:%0A%0AGame: ' + game
-    + '%0APaket: ' + encodeURIComponent(currentPackage)
+  + '%0APaket: ' + encodeURIComponent(currentPackage)
     + '%0AHarga: ' + encodeURIComponent(rupiah(currentPrice))
     + '%0A' + label + ': ' + encodeURIComponent(id) + zoneText
     + '%0A%0AMohon konfirmasi pesanan dan metode pembayarannya. Terima kasih.';
@@ -453,7 +479,104 @@ function sendOrder(method){
 
   window.open(url, '_blank');
 }
+function showPrices(game){
+  currentGame = game;
+  var g = games[game];
+  document.getElementById('gameCards').style.display = 'none';
+  document.getElementById('priceArea').classList.add('active');
+  document.getElementById('priceTitle').textContent = g.n;
+  document.getElementById('priceEyebrow').textContent = g.n + ' ' + g.i;
+  var html = '';
+  for(var i = 0; i < g.d.length; i++){
+    var p = g.d[i];
+    var badge = p[2] ? '<em class="badge ' + p[2] + '">' + tag[p[2]] + '</em>' : '';
+    html += '<button class="priceitem" onclick="openOrder(' + i + ')"><span><strong>' + p[0] + '</strong><small>Paket ' + g.i.toLowerCase() + '</small></span><b>' + rupiah(p[1]) + '</b>' + badge + '</button>';
+  }
+  document.getElementById('priceGrid').innerHTML = html;
+  document.getElementById('priceArea').scrollIntoView({behavior:'smooth', block:'start'});
+}
 
+function openOrder(i){
+  var g = games[currentGame];
+  var p = g.d[i];
+  currentPackage = p[0];
+  currentPrice = p[1];
+  document.getElementById('modalGame').textContent = g.n;
+  document.getElementById('modalPackage').textContent = p[0];
+  document.getElementById('modalPrice').textContent = rupiah(p[1]);
+  document.getElementById('idLabel').textContent = g.u;
+  document.getElementById('playerId').placeholder = g.ph;
+  document.getElementById('zoneWrap').style.display = g.z ? 'block' : 'none';
+  document.getElementById('playerId').value = '';
+  document.getElementById('zoneId').value = '';
+  document.getElementById('orderModal').classList.add('open');
+}
+
+function sendOrder(method){
+  var g = games[currentGame];
+  var id = document.getElementById('playerId').value.trim();
+  var zone = document.getElementById('zoneId').value.trim();
+  if(!id){ alert('Masukkan ID game terlebih dahulu.'); return; }
+  if(g.z && !zone){ alert('Masukkan Zone ID.'); return; }
+  var msg = 'Halo admin VAN TOP, saya ingin memesan:%0A%0AGame: ' + encodeURIComponent(g.n) + '%0APaket: ' + encodeURIComponent(currentPackage) + '%0AHarga: ' + encodeURIComponent(rupiah(currentPrice)) + '%0A' + encodeURIComponent(g.u) + ': ' + encodeURIComponent(id) + (g.z ? '%0AZone ID: ' + encodeURIComponent(zone) : '') + '%0A%0AMohon konfirmasi pesanan dan metode pembayarannya. Terima kasih.';
+  var url = method === 'wa' ? 'https://wa.me/6283187785716?text=' + msg : 'https://t.me/Digital_produk_09?text=' + msg;
+  window.open(url, '_blank');
+  }
+  var pubgTabs = ['pm','pg','ns'];
+var tabName = {pm:'Mobile', pg:'Global', ns:'New State'};
+
+function buildTabs(game){
+  var html = '';
+  if(pubgTabs.indexOf(game) > -1){
+    for(var k = 0; k < pubgTabs.length; k++){
+      var c = pubgTabs[k];
+      html += '<button class="tab' + (c === game ? ' on' : '') + '" onclick="showPrices(\'' + c + '\')">' + tabName[c] + '</button>';
+    }
+  }
+  document.getElementById('gameTabs').innerHTML = html;
+}
+
+var oldShowPrices = showPrices;
+showPrices = function(game){
+  oldShowPrices(game);
+  buildTabs(game);
+};
+var tabGroups = [['pm','pg','ns'], ['pt','pi','px']];
+tabName = {pm:'Mobile', pg:'Global', ns:'New State', pt:'Telkomsel', pi:'Indosat', px:'XL'};
+
+function buildTabs(game){
+  var html = '';
+  for(var a = 0; a < tabGroups.length; a++){
+    var grp = tabGroups[a];
+    if(grp.indexOf(game) > -1){
+      for(var k = 0; k < grp.length; k++){
+        var c = grp[k];
+        html += '<button class="tab' + (c === game ? ' on' : '') + '" onclick="showPrices(\'' + c + '\')">' + tabName[c] + '</button>';
+      }
+    }
+  }
+  document.getElementById('gameTabs').innerHTML = html;
+   }
+  var oldOpenOrder = openOrder;
+openOrder = function(i){
+  oldOpenOrder(i);
+  var g = games[currentGame];
+  document.getElementById('playerId').setAttribute('inputmode', g.i === 'PULSA' ? 'numeric' : 'text');
+};
+
+var oldSendOrder = sendOrder;
+sendOrder = function(method){
+  var g = games[currentGame];
+  if(g.i === 'PULSA'){
+    var no = document.getElementById('playerId').value.replace(/[\s\-]/g, '');
+    if(!/^08[0-9]{8,11}$/.test(no)){
+      alert('Nomor HP tidak valid. Contoh: 081234567890 (hanya angka, diawali 08).');
+      return;
+    }
+    document.getElementById('playerId').value = no;
+  }
+  oldSendOrder(method);
+};
 window.addEventListener('load', function(){
   setTimeout(function(){
     document.getElementById('loader').classList.add('hide');
